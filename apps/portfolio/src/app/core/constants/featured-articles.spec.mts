@@ -9,9 +9,9 @@ import {
 } from './featured-articles.ts';
 
 describe('FEATURED_ARTICLES', () => {
-  it('lists two or three published articles with required metadata', () => {
+  it('lists published articles with required metadata', () => {
     assert.ok(FEATURED_ARTICLES.length >= 2);
-    assert.ok(FEATURED_ARTICLES.length <= 3);
+    assert.ok(FEATURED_ARTICLES.length <= 4);
 
     for (const article of FEATURED_ARTICLES) {
       assert.ok(article.slug.length > 0);

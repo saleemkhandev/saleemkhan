@@ -15,7 +15,7 @@
  * content library or API for this list. A public content API can replace
  * this duplication later, when an Admin/content platform exists.
  *
- * Keep this list to the latest 2–3 published articles, newest first.
+ * Keep this list aligned with published Blog articles, newest first.
  * Do not include drafts.
  */
 
@@ -39,6 +39,20 @@ export const FEATURED_ARTICLES = [
       'The PR-driven workflow behind this platform: GitHub Actions as the quality gate, Nx affected checks, Vercel previews, and production deploys that stay out of CI.',
     publishedAt: '2026-08-13',
     tags: ['ci', 'nx', 'vercel', 'architecture'],
+  },
+  {
+    slug: 'from-markdown-to-production',
+    title: 'From Markdown to Production: How My Engineering Blog Works',
+    description:
+      'How this Angular blog turns Git-owned Markdown into validated, highlighted, prerendered pages — and how ArticleRepository leaves a path to a dynamic content platform without rewriting the UI.',
+    publishedAt: '2026-08-13',
+    tags: [
+      'angular',
+      'architecture',
+      'markdown',
+      'static-site-generation',
+      'content-architecture',
+    ],
   },
   {
     slug: 'frontend-architecture',

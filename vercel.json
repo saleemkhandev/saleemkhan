@@ -1,9 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "pnpm exec nx build portfolio --configuration=production",
+  "buildCommand": "pnpm exec nx build portfolio --configuration=production && node apps/portfolio/scripts/copy-404.mjs",
   "outputDirectory": "dist/apps/portfolio/browser",
   "framework": null,
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
     {
       "source": "/blog/",
       "destination": "/blog",
@@ -23,10 +30,6 @@
     {
       "source": "/blog/:path*",
       "destination": "https://saleemkhan-blog.vercel.app/:path*"
-    },
-    {
-      "source": "/((?!.*\\.).*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [

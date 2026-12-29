@@ -1,3 +1,4 @@
+import { LocationStrategy } from '@angular/common';
 import {
   ApplicationConfig,
   provideBrowserGlobalErrorListeners,
@@ -9,6 +10,7 @@ import {
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { ArticleRepository } from './core/content/article-repository';
 import { GeneratedArticleRepository } from './core/content/generated-article-repository';
+import { MountPathLocationStrategy } from './core/routing/mount-path-location-strategy';
 import { appRoutes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -16,6 +18,7 @@ export const appConfig: ApplicationConfig = {
     provideClientHydration(withEventReplay()),
     provideBrowserGlobalErrorListeners(),
     provideRouter(appRoutes, withComponentInputBinding()),
+    { provide: LocationStrategy, useClass: MountPathLocationStrategy },
     {
       provide: ArticleRepository,
       useClass: GeneratedArticleRepository,

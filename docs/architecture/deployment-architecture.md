@@ -146,11 +146,10 @@ Owns:
 - Root `robots.txt`
 - Root `sitemap.xml` (Portfolio URLs only)
 
-SPA-style rewrite remains for Portfolio client routes:
-
-```text
-/((?!.*\\.).*) → /index.html
-```
+Portfolio is a static site with no SPA catch-all rewrite. Unknown paths such as
+`/projects` or `/nonexistent` resolve to Vercel’s `404.html` (copied from the
+prerendered `/404` route after build) instead of soft-404ing to the homepage.
+`/index.html` permanently redirects to `/`.
 
 ### Blog (independent Vercel project)
 
@@ -194,13 +193,16 @@ Published article HTML is prerendered at build time. Drafts and unknown slugs ar
 
 ### Mounting Blog under `/blog` (manual Vercel step)
 
-Root Portfolio project must rewrite `/blog` traffic to the Blog Vercel project **before** the Portfolio SPA catch-all.
+Root Portfolio project must rewrite `/blog` traffic to the Blog Vercel project.
+Do **not** add a Portfolio SPA catch-all rewrite to `index.html` — that soft-404s
+unknown root paths.
 
 Example root redirects + rewrites (replace the destination host with the real Blog production deployment URL):
 
 ```json
 {
   "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
     { "source": "/blog/", "destination": "/blog", "permanent": true },
     {
       "source": "/blog/:path+/",
@@ -226,7 +228,7 @@ Manual steps required in the Vercel dashboard / project settings:
 1. Create a second Vercel project pointing at this monorepo.
 2. Set Root Directory / project config to use `apps/blog/vercel.json` (or equivalent build/output overrides).
 3. Confirm Blog production builds with `baseHref` `/blog/`.
-4. Add the `/blog` rewrites above to the **root** Portfolio project, placed **above** the Portfolio SPA rewrite.
+4. Add the `/blog` rewrites above to the **root** Portfolio project (and keep Portfolio without an SPA catch-all).
 5. Attach `saleemkhan.dev` to the Portfolio (default) project as today.
 6. Verify:
    - `https://saleemkhan.dev/` → Portfolio
@@ -234,6 +236,7 @@ Manual steps required in the Vercel dashboard / project settings:
    - `https://saleemkhan.dev/blog/` → 308 to `/blog`
    - `https://saleemkhan.dev/blog/<published-slug>` → Article
    - draft/unknown article paths → real 404
+   - unknown Portfolio paths (e.g. `/projects`) → real 404 page
 
 Until step 4 is completed in the deployed environment, local Blog verification is authoritative for content/SEO/static output; production path mounting remains a Vercel wiring task.
 

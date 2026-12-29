@@ -85,7 +85,7 @@
       "options": {
         "buildTarget": "portfolio:build",
         "staticFilePath": "dist/apps/portfolio/browser",
-        "spa": true
+        "spa": false
       }
     }
   }

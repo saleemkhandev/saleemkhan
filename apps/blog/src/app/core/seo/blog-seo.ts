@@ -1,6 +1,11 @@
 import { DOCUMENT, Injectable, RendererFactory2, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { BLOG_SITE, blogArticleUrl, blogIndexUrl } from '../constants/site';
+import {
+  BLOG_SITE,
+  blogArticleUrl,
+  blogIndexUrl,
+  blogPersonJsonLd,
+} from '../constants/site';
 import { ArticleSummary } from '../models/article';
 
 const JSON_LD_ID = 'blog-json-ld';
@@ -19,7 +24,7 @@ export class BlogSeo {
     null,
   );
 
-  applyListPage(): void {
+  applyListPage(articles: readonly ArticleSummary[]): void {
     const canonical = blogIndexUrl();
     const pageTitle = BLOG_SITE.listTitle;
     const description = BLOG_SITE.listDescription;
@@ -38,7 +43,7 @@ export class BlogSeo {
       title: pageTitle,
       description,
     });
-    this.removeJsonLd();
+    this.setJsonLd(this.buildBlogJsonLd(articles, canonical));
   }
 
   applyArticlePage(article: ArticleSummary): void {
@@ -77,9 +82,11 @@ export class BlogSeo {
     this.meta.removeTag("property='og:title'");
     this.meta.removeTag("property='og:description'");
     this.meta.removeTag("property='og:url'");
+    this.meta.removeTag("property='og:image'");
     this.meta.removeTag("property='article:published_time'");
     this.meta.removeTag("name='twitter:title'");
     this.meta.removeTag("name='twitter:description'");
+    this.meta.removeTag("name='twitter:image'");
     this.removeJsonLd();
   }
 
@@ -115,6 +122,22 @@ export class BlogSeo {
       content: options.description,
     });
     this.meta.updateTag({ property: 'og:url', content: options.url });
+    this.meta.updateTag({
+      property: 'og:image',
+      content: BLOG_SITE.ogImage.src,
+    });
+    this.meta.updateTag({
+      property: 'og:image:alt',
+      content: BLOG_SITE.ogImage.alt,
+    });
+    this.meta.updateTag({
+      property: 'og:image:width',
+      content: String(BLOG_SITE.ogImage.width),
+    });
+    this.meta.updateTag({
+      property: 'og:image:height',
+      content: String(BLOG_SITE.ogImage.height),
+    });
 
     if (options.publishedTime) {
       this.meta.updateTag({
@@ -136,11 +159,22 @@ export class BlogSeo {
   }
 
   private setTwitter(options: { title: string; description: string }): void {
-    this.meta.updateTag({ name: 'twitter:card', content: 'summary' });
+    this.meta.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
     this.meta.updateTag({ name: 'twitter:title', content: options.title });
     this.meta.updateTag({
       name: 'twitter:description',
       content: options.description,
+    });
+    this.meta.updateTag({
+      name: 'twitter:image',
+      content: BLOG_SITE.ogImage.src,
+    });
+    this.meta.updateTag({
+      name: 'twitter:image:alt',
+      content: BLOG_SITE.ogImage.alt,
     });
   }
 
@@ -162,26 +196,49 @@ export class BlogSeo {
     this.document.querySelector('link[rel="canonical"]')?.remove();
   }
 
+  private buildBlogJsonLd(
+    articles: readonly ArticleSummary[],
+    canonical: string,
+  ): Record<string, unknown> {
+    const person = blogPersonJsonLd();
+
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': `${canonical}/#blog`,
+      name: BLOG_SITE.listHeading,
+      description: BLOG_SITE.listDescription,
+      url: canonical,
+      inLanguage: 'en',
+      author: person,
+      publisher: person,
+      blogPost: articles.map((article) => ({
+        '@type': 'BlogPosting',
+        headline: article.title,
+        description: article.description,
+        datePublished: article.publishedAt,
+        url: blogArticleUrl(article.slug),
+        author: { '@id': BLOG_SITE.personId },
+        publisher: { '@id': BLOG_SITE.personId },
+      })),
+    };
+  }
+
   private buildBlogPostingJsonLd(
     article: ArticleSummary,
     canonical: string,
   ): Record<string, unknown> {
+    const person = blogPersonJsonLd();
+
     return {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
       headline: article.title,
       description: article.description,
       datePublished: article.publishedAt,
-      author: {
-        '@type': 'Person',
-        name: BLOG_SITE.author,
-        url: BLOG_SITE.portfolioUrl,
-      },
-      publisher: {
-        '@type': 'Person',
-        name: BLOG_SITE.author,
-        url: BLOG_SITE.portfolioUrl,
-      },
+      author: person,
+      publisher: person,
+      image: BLOG_SITE.ogImage.src,
       mainEntityOfPage: {
         '@type': 'WebPage',
         '@id': canonical,

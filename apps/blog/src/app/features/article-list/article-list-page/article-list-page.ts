@@ -24,6 +24,6 @@ export class ArticleListPage implements OnInit {
   protected readonly formatDate = formatArticleDate;
 
   ngOnInit(): void {
-    this.seo.applyListPage();
+    this.seo.applyListPage(this.publishedArticles);
   }
 }

@@ -31,6 +31,23 @@
   max-width: var(--content-narrow);
 }
 
+.article-detail__byline {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  max-width: var(--content-narrow);
+}
+
+.article-detail__byline a {
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.article-detail__byline a:hover,
+.article-detail__byline a:focus-visible {
+  color: var(--color-accent);
+}
+
 .article-detail__meta {
   display: flex;
   flex-wrap: wrap;
@@ -51,11 +68,6 @@
   line-height: var(--leading-normal);
   color: var(--color-ink-soft);
   overflow-wrap: break-word;
-}
-
-/* Markdown often repeats the frontmatter title as the first H1. */
-.article-detail__body > h1:first-child {
-  display: none;
 }
 
 .article-detail__body :is(h2, h3) {

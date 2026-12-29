@@ -20,7 +20,7 @@ describe('SITE.navigation', () => {
 });
 
 describe('buildJsonLd', () => {
-  it('builds schema.org graph with website and person nodes', () => {
+  it('builds schema.org graph with website, person, and profile page nodes', () => {
     const jsonLd = buildJsonLd();
     const graph = jsonLd['@graph'];
 
@@ -41,14 +41,68 @@ describe('buildJsonLd', () => {
         '@type' in node &&
         node['@type'] === 'Person',
     );
+    const profilePage = graph.find(
+      (node) =>
+        typeof node === 'object' &&
+        node !== null &&
+        '@type' in node &&
+        node['@type'] === 'ProfilePage',
+    );
 
     assert.ok(website);
     assert.ok(person);
+    assert.ok(profilePage);
     assert.equal(
       typeof person === 'object' && person !== null && 'name' in person
         ? person.name
         : undefined,
       SITE.name,
     );
+    assert.equal(
+      typeof person === 'object' && person !== null && 'alternateName' in person
+        ? person.alternateName
+        : undefined,
+      SITE.fullName,
+    );
+    assert.deepEqual(
+      typeof website === 'object' &&
+        website !== null &&
+        'alternateName' in website
+        ? website.alternateName
+        : undefined,
+      [SITE.fullName, 'saleemkhan.dev'],
+    );
+    assert.equal(
+      typeof profilePage === 'object' &&
+        profilePage !== null &&
+        'dateModified' in profilePage
+        ? profilePage.dateModified
+        : undefined,
+      SITE.contentUpdatedAt,
+    );
+    assert.deepEqual(
+      typeof person === 'object' &&
+        person !== null &&
+        'mainEntityOfPage' in person
+        ? person.mainEntityOfPage
+        : undefined,
+      { '@id': `${SITE.domain}/#profilepage` },
+    );
+    assert.deepEqual(
+      typeof profilePage === 'object' &&
+        profilePage !== null &&
+        'mainEntity' in profilePage
+        ? profilePage.mainEntity
+        : undefined,
+      { '@id': `${SITE.domain}/#person` },
+    );
+
+    // Ensure the graph serializes as valid JSON for HTML embedding.
+    assert.doesNotThrow(() => JSON.parse(JSON.stringify(jsonLd)));
+  });
+
+  it('keeps the meta description within a typical SERP length', () => {
+    assert.ok(SITE.description.length <= 160);
+    assert.ok(SITE.description.length >= 120);
   });
 });
