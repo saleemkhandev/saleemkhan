@@ -174,11 +174,13 @@ Internal Angular routes:
 Public URLs after mount:
 
 ```text
-/blog/           → Article list
+/blog            → Article list (canonical; `/blog/` redirects here)
 /blog/<slug>     → Published article
 /blog/sitemap.xml
 /blog/rss.xml
 ```
+
+Blog’s Vercel project sets `trailingSlash: false`. The root Portfolio project must redirect `/blog/` and `/blog/<slug>/` to their non-trailing forms **before** rewrites; otherwise `/blog/` falls through to the Portfolio SPA catch-all and serves the homepage.
 
 Blog build pipeline:
 
@@ -194,16 +196,28 @@ Published article HTML is prerendered at build time. Drafts and unknown slugs ar
 
 Root Portfolio project must rewrite `/blog` traffic to the Blog Vercel project **before** the Portfolio SPA catch-all.
 
-Example root rewrite pair (replace the destination host with the real Blog production deployment URL):
+Example root redirects + rewrites (replace the destination host with the real Blog production deployment URL):
 
 ```json
 {
-  "source": "/blog",
-  "destination": "https://<blog-vercel-deployment>/"
-},
-{
-  "source": "/blog/:path*",
-  "destination": "https://<blog-vercel-deployment>/:path*"
+  "redirects": [
+    { "source": "/blog/", "destination": "/blog", "permanent": true },
+    {
+      "source": "/blog/:path+/",
+      "destination": "/blog/:path+",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/blog",
+      "destination": "https://<blog-vercel-deployment>/"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "https://<blog-vercel-deployment>/:path*"
+    }
+  ]
 }
 ```
 
@@ -216,7 +230,8 @@ Manual steps required in the Vercel dashboard / project settings:
 5. Attach `saleemkhan.dev` to the Portfolio (default) project as today.
 6. Verify:
    - `https://saleemkhan.dev/` → Portfolio
-   - `https://saleemkhan.dev/blog/` → Blog list
+   - `https://saleemkhan.dev/blog` → Blog list
+   - `https://saleemkhan.dev/blog/` → 308 to `/blog`
    - `https://saleemkhan.dev/blog/<published-slug>` → Article
    - draft/unknown article paths → real 404
 
