@@ -57,6 +57,7 @@
 }
 
 .profile__name {
+  position: relative;
   display: grid;
   gap: 0.1em;
   font-family: var(--font-display);
@@ -69,6 +70,19 @@
 
 .profile__name-first {
   color: var(--color-accent);
+}
+
+/* Keeps accessible/SEO text as "Saleem Khan" while stacked first/last stay flush. */
+.profile__name-gap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .profile__name-last {

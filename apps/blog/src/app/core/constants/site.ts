@@ -12,10 +12,19 @@ export const BLOG_SITE = {
   domain: 'https://saleemkhan.dev',
   /** Public path prefix where Blog is mounted in production. */
   basePath: '/blog',
-  listTitle: 'Engineering Blog | Saleem Khan',
+  listTitle: "Saleem Khan's Engineering Blog | Angular and Architecture",
   listDescription:
     'Engineering blog by Saleem Khan — articles on frontend architecture, Angular, Nx, and software engineering.',
+  listHeading: "Saleem Khan's Engineering Blog",
   portfolioUrl: 'https://saleemkhan.dev/',
+  personId: 'https://saleemkhan.dev/#person',
+  /** Shared platform OG image until per-post images exist. */
+  ogImage: {
+    src: 'https://saleemkhan.dev/images/og-image.jpg',
+    alt: 'Saleem Khan — Senior Software Engineer',
+    width: 1200,
+    height: 800,
+  },
 } as const;
 
 /** Absolute public URL for the Blog index (`https://saleemkhan.dev/blog`). */
@@ -36,4 +45,14 @@ export function blogSitemapUrl(): string {
 /** Absolute public URL for the Blog RSS feed. */
 export function blogRssUrl(): string {
   return `${BLOG_SITE.domain}${BLOG_SITE.basePath}/rss.xml`;
+}
+
+/** Shared Person node referenced by Blog and BlogPosting JSON-LD. */
+export function blogPersonJsonLd(): Record<string, unknown> {
+  return {
+    '@type': 'Person',
+    '@id': BLOG_SITE.personId,
+    name: BLOG_SITE.author,
+    url: BLOG_SITE.portfolioUrl,
+  };
 }

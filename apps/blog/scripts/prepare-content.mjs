@@ -120,6 +120,26 @@ async function renderMarkdown(markdown, relativePath) {
 }
 
 /**
+ * Removes a leading `<h1>` whose visible text matches the article title.
+ *
+ * @param {string} html
+ * @param {string} title
+ */
+function stripLeadingTitleHeading(html, title) {
+  const match = html.match(/^\s*<h1\b[^>]*>([\s\S]*?)<\/h1>\s*/i);
+  if (!match) {
+    return html;
+  }
+
+  const headingText = match[1].replace(/<[^>]+>/g, '').trim();
+  if (headingText !== title.trim()) {
+    return html;
+  }
+
+  return html.slice(match[0].length);
+}
+
+/**
  * @returns {Promise<PreparedArticle[]>}
  */
 async function prepareArticles() {
@@ -204,11 +224,23 @@ async function prepareArticles() {
       );
     }
 
-    const contentHtml = await renderMarkdown(body, relativePath);
-    if (typeof contentHtml !== 'string' || contentHtml.trim().length === 0) {
+    const renderedHtml = await renderMarkdown(body, relativePath);
+    if (typeof renderedHtml !== 'string' || renderedHtml.trim().length === 0) {
       throw new ContentValidationError(
         relativePath,
         'Markdown rendering produced empty HTML',
+        'body',
+      );
+    }
+
+    // Article pages already render the frontmatter title as the page H1.
+    // Drop a leading Markdown H1 that repeats the title so prerendered HTML
+    // does not expose duplicate H1s to crawlers.
+    const contentHtml = stripLeadingTitleHeading(renderedHtml, metadata.title);
+    if (contentHtml.trim().length === 0) {
+      throw new ContentValidationError(
+        relativePath,
+        'Markdown rendering produced empty HTML after title heading strip',
         'body',
       );
     }

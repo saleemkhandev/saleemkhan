@@ -22,25 +22,34 @@ export interface SocialLink {
 
 export const SITE = {
   name: 'Saleem Khan',
+  fullName: 'Saleem Ulla Khan',
+  givenName: 'Saleem',
+  familyName: 'Khan',
   title: 'Senior Software Engineer',
   domain: 'https://saleemkhan.dev',
   email: 'saleemkhan.dev@outlook.com',
   location: 'Bengaluru, India',
+  region: 'Karnataka',
   tagline:
     'Building scalable software, exploring architecture, and documenting the journey from Senior Engineer to Staff Engineer and beyond.',
   shortBio:
     'Senior Software Engineer with 10+ years building large-scale enterprise web applications using Angular, TypeScript, JavaScript, and Node.js.',
   biography:
-    'Senior Software Engineer with 10+ years of experience building large-scale enterprise web applications using Angular, TypeScript, JavaScript, and Node.js. I lead frontend architecture, deliver end-to-end features, design reusable UI components, and collaborate across teams — with a strong background in performance, accessibility, REST APIs, scalable application design, CI/CD, and modern AI-assisted development including Spec-Driven Development and agentic workflows. This site is my public engineering home for architecture thinking, technical experiments, and the journey toward Staff Engineer and architectural leadership.',
+    "I'm Saleem Ulla Khan, known professionally as Saleem Khan, a Senior Software Engineer and full-stack developer in Bengaluru (Bangalore), currently at Mimecast. I have 10+ years of experience building large-scale enterprise web applications using Angular, TypeScript, JavaScript, and Node.js. I lead frontend architecture, deliver end-to-end features, design reusable UI components, and collaborate across teams — with a strong background in performance, accessibility, REST APIs, scalable application design, CI/CD, and modern AI-assisted development including Spec-Driven Development and agentic workflows. This site is my public engineering home for architecture thinking, technical experiments, and the journey toward Staff Engineer and architectural leadership.",
+  education:
+    'BE in Information Science, University Visvesvaraya College of Engineering (UVCE), 2015.',
   description:
-    'Saleem Khan is a Senior Software Engineer in Bengaluru with 10+ years building large-scale Angular and full-stack products, APIs, and cloud systems. Portfolio, experience, and CV at saleemkhan.dev.',
+    'Saleem Khan (Saleem Ulla Khan), Senior Software Engineer in Bengaluru (Bangalore). 10+ years of full-stack work with Angular, TypeScript and Node.js.',
   pageTitle: 'Saleem Khan | Senior Software Engineer | Bengaluru',
+  /** ISO calendar date for ProfilePage dateModified (content last materially updated). */
+  contentUpdatedAt: '2026-12-29',
   keywords: [
     'Saleem Khan',
     'Saleem Ulla Khan',
     'Senior Software Engineer',
     'Full Stack Engineer',
     'Bengaluru',
+    'Bangalore',
     'saleemkhan.dev',
     'software engineer portfolio',
   ] as const,
@@ -214,23 +223,31 @@ export const SITE = {
 export function buildJsonLd(): Record<string, unknown> {
   const imageUrl = `${SITE.domain}${SITE.ogImage.src}`;
   const portraitUrl = `${SITE.domain}${SITE.portrait.src}`;
+  const personId = `${SITE.domain}/#person`;
+  const profilePageId = `${SITE.domain}/#profilepage`;
+  const websiteId = `${SITE.domain}/#website`;
+  const knowsAbout = SITE.skillGroups.flatMap((group) => [...group.items]);
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': `${SITE.domain}/#website`,
+        '@id': websiteId,
         url: `${SITE.domain}/`,
         name: SITE.name,
+        alternateName: [SITE.fullName, 'saleemkhan.dev'],
         description: SITE.description,
         inLanguage: 'en',
-        publisher: { '@id': `${SITE.domain}/#person` },
+        publisher: { '@id': personId },
       },
       {
         '@type': 'Person',
-        '@id': `${SITE.domain}/#person`,
+        '@id': personId,
         name: SITE.name,
+        alternateName: SITE.fullName,
+        givenName: SITE.givenName,
+        familyName: SITE.familyName,
         url: `${SITE.domain}/`,
         image: portraitUrl,
         email: SITE.email,
@@ -239,22 +256,57 @@ export function buildJsonLd(): Record<string, unknown> {
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Bengaluru',
+          addressRegion: SITE.region,
           addressCountry: 'IN',
+        },
+        homeLocation: {
+          '@type': 'Place',
+          name: SITE.location,
         },
         sameAs: SITE.social.map((link) => link.href),
         worksFor: {
           '@type': 'Organization',
           name: 'Mimecast',
+          url: 'https://www.mimecast.com',
         },
+        alumniOf: [
+          {
+            '@type': 'CollegeOrUniversity',
+            name: 'University Visvesvaraya College of Engineering',
+            alternateName: 'UVCE',
+          },
+          {
+            '@type': 'Organization',
+            name: 'Epsilon',
+          },
+          {
+            '@type': 'Organization',
+            name: 'Dayforce',
+            alternateName: 'Ceridian',
+          },
+          {
+            '@type': 'Organization',
+            name: 'Appveen',
+            alternateName: 'Datanimbus',
+          },
+          {
+            '@type': 'Organization',
+            name: 'Vxceed',
+          },
+        ],
+        knowsAbout,
+        mainEntityOfPage: { '@id': profilePageId },
       },
       {
         '@type': 'ProfilePage',
-        '@id': `${SITE.domain}/#profilepage`,
+        '@id': profilePageId,
         url: `${SITE.domain}/`,
         name: SITE.pageTitle,
         description: SITE.description,
-        isPartOf: { '@id': `${SITE.domain}/#website` },
-        about: { '@id': `${SITE.domain}/#person` },
+        dateModified: SITE.contentUpdatedAt,
+        isPartOf: { '@id': websiteId },
+        about: { '@id': personId },
+        mainEntity: { '@id': personId },
         primaryImageOfPage: {
           '@type': 'ImageObject',
           url: imageUrl,

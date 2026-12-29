@@ -3,6 +3,11 @@
   <header class="article-detail__header">
     <h1 id="article-heading">{{ article.title }}</h1>
     <p class="article-detail__description">{{ article.description }}</p>
+    <p class="article-detail__byline">
+      Written by
+      <a href="https://saleemkhan.dev/">Saleem Khan</a>, Senior Software
+      Engineer in Bengaluru
+    </p>
     <p class="article-detail__meta">
       <time [attr.datetime]="article.publishedAt">
         {{ formatDate(article.publishedAt) }}
@@ -21,7 +26,7 @@
   <div class="article-detail__body" [innerHTML]="contentHtml()"></div>
 
   <p class="article-detail__footer">
-    <a class="article-detail__back" routerLink="/">← Back to articles</a>
+    <a class="article-detail__back" href="/blog">← Back to articles</a>
   </p>
 </article>
 }

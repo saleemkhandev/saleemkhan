@@ -8,7 +8,6 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
 import { ArticleRepository } from '../../../core/content/article-repository';
 import { formatArticleDate } from '../../../core/content/format-article-date';
 import { BlogSeo } from '../../../core/seo/blog-seo';
@@ -26,7 +25,6 @@ import { BlogSeo } from '../../../core/seo/blog-seo';
  */
 @Component({
   selector: 'app-article-detail-page',
-  imports: [RouterLink],
   templateUrl: './article-detail-page.html',
   styleUrl: './article-detail-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

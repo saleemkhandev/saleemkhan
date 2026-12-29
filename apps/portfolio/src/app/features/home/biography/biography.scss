@@ -29,6 +29,24 @@
   font-size: var(--text-md);
 }
 
+.biography__education {
+  max-width: 40rem;
+  margin-top: var(--space-4);
+  color: var(--color-ink-soft);
+  font-size: var(--text-md);
+}
+
+.biography__education-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
