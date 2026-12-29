@@ -179,7 +179,7 @@ Public URLs after mount:
 /blog/rss.xml
 ```
 
-Blog’s Vercel project sets `trailingSlash: false`. The root Portfolio project must redirect `/blog/` and `/blog/<slug>/` to their non-trailing forms **before** rewrites; otherwise `/blog/` falls through to the Portfolio SPA catch-all and serves the homepage.
+Blog’s Vercel project sets `trailingSlash: false`. The root Portfolio project must redirect `/blog/` and `/blog/<slug>/` to their non-trailing forms **before** rewrites; otherwise `/blog/` misses the `/blog` rewrite and is handled by the Portfolio project instead of Blog.
 
 Blog build pipeline:
 
@@ -271,7 +271,7 @@ When deploying the **API** (future Railway milestone):
 3. Deploy independently to Railway (or a Railway-preview URL).
 4. Validate health, readiness, and later V1 read APIs.
 5. Attach `api.saleemkhan.dev`.
-6. Do not put the API behind the Portfolio SPA rewrite on Vercel.
+6. Do not put the API behind a rewrite in the Portfolio Vercel project.
 
 This minimizes risk to the existing public site.
 
