@@ -50,8 +50,19 @@ export const SITE = {
     fileName: 'Saleem-Khan-Resume.pdf',
   },
   portrait: {
+    /** Full-resolution PNG kept for structured data / legacy references. */
     src: '/images/saleem-khan.png',
     alt: 'Portrait of Saleem Khan',
+    width: 320,
+    height: 320,
+    /** Displayed ~168px mobile / ~184px desktop; 160/320 cover 1x/2x. */
+    sizes: '(min-width: 960px) 11.5rem, 10.5rem',
+    srcSet: {
+      avif: '/images/saleem-khan-160.avif 160w, /images/saleem-khan-320.avif 320w',
+      webp: '/images/saleem-khan-160.webp 160w, /images/saleem-khan-320.webp 320w',
+    },
+    /** Modern fallback when `<picture>` sources are unsupported. */
+    optimizedSrc: '/images/saleem-khan-320.webp',
   },
   ogImage: {
     src: '/images/og-image.jpg',

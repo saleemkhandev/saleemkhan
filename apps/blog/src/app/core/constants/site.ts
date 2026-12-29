@@ -18,9 +18,9 @@ export const BLOG_SITE = {
   portfolioUrl: 'https://saleemkhan.dev/',
 } as const;
 
-/** Absolute public URL for the Blog index (`https://saleemkhan.dev/blog/`). */
+/** Absolute public URL for the Blog index (`https://saleemkhan.dev/blog`). */
 export function blogIndexUrl(): string {
-  return `${BLOG_SITE.domain}${BLOG_SITE.basePath}/`;
+  return `${BLOG_SITE.domain}${BLOG_SITE.basePath}`;
 }
 
 /** Absolute public URL for a published article. */

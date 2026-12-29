@@ -365,7 +365,7 @@ async function writeDiscoveryFeeds(articles) {
 
   const sitemapUrls = [
     {
-      loc: `${PUBLIC_BLOG_BASE}/`,
+      loc: PUBLIC_BLOG_BASE,
       lastmod: published[0]?.publishedAt,
     },
     ...published.map((article) => ({
@@ -416,7 +416,7 @@ ${sitemapBody}
 <rss version="2.0">
   <channel>
     <title>Saleem Khan · Engineering Blog</title>
-    <link>${escapeXml(`${PUBLIC_BLOG_BASE}/`)}</link>
+    <link>${escapeXml(PUBLIC_BLOG_BASE)}</link>
     <description>Engineering blog by Saleem Khan — articles on frontend architecture, Angular, Nx, and software engineering.</description>
     <language>en-us</language>
     <lastBuildDate>${escapeXml(buildDate)}</lastBuildDate>

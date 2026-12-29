@@ -3,6 +3,18 @@
   "buildCommand": "pnpm exec nx build portfolio --configuration=production",
   "outputDirectory": "dist/apps/portfolio/browser",
   "framework": null,
+  "redirects": [
+    {
+      "source": "/blog/",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path+/",
+      "destination": "/blog/:path+",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/blog",

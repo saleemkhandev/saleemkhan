@@ -5,15 +5,28 @@
     </div>
 
     <div class="profile__photo-wrap">
-      <img
-        class="profile__photo"
-        [src]="site.portrait.src"
-        [alt]="site.portrait.alt"
-        width="320"
-        height="320"
-        fetchpriority="high"
-        decoding="async"
-      />
+      <picture>
+        <source
+          type="image/avif"
+          [srcset]="site.portrait.srcSet.avif"
+          [sizes]="site.portrait.sizes"
+        />
+        <source
+          type="image/webp"
+          [srcset]="site.portrait.srcSet.webp"
+          [sizes]="site.portrait.sizes"
+        />
+        <img
+          class="profile__photo"
+          [src]="site.portrait.optimizedSrc"
+          [alt]="site.portrait.alt"
+          [width]="site.portrait.width"
+          [height]="site.portrait.height"
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
+        />
+      </picture>
     </div>
 
     <div class="profile__identity">
