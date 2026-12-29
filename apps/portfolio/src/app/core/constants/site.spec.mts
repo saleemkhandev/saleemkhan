@@ -59,9 +59,7 @@ describe('buildJsonLd', () => {
       SITE.name,
     );
     assert.equal(
-      typeof person === 'object' &&
-        person !== null &&
-        'alternateName' in person
+      typeof person === 'object' && person !== null && 'alternateName' in person
         ? person.alternateName
         : undefined,
       SITE.fullName,
